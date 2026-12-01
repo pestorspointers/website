@@ -78,7 +78,7 @@ export default function AdminCourseEditPage() {
   const saveDetails = async () => {
     setError('');
     try {
-      const { data } = await api.patch(`/api/v1/courses/${id}`, {
+      await api.patch(`/api/v1/courses/${id}`, {
         title: course.title,
         slug: course.slug,
         description: course.description,
@@ -87,8 +87,7 @@ export default function AdminCourseEditPage() {
         price: Number(course.price) || 0,
         isPublished: course.isPublished,
       });
-      setCourse((prev) => ({ ...prev, ...data }));
-      flash('Course saved');
+      router.push('/admin/courses');
     } catch (err) {
       setError(err.message);
     }
