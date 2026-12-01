@@ -111,7 +111,7 @@ const gridColumns = {
 
 // ─── Blocks ──────────────────────────────────────────────────────────────────
 
-function Hero({ content }) {
+function Hero({ content, video }) {
   const {
     heading,
     subheading,
@@ -127,6 +127,8 @@ function Hero({ content }) {
   } = content;
 
   const padding = { large: 'py-28 md:py-36', medium: 'py-24', small: 'py-20' }[size] ?? 'py-24';
+  // With a video on top, the usual tall top padding would push it down the page.
+  const topPadding = video ? '!pt-8 md:!pt-10' : '';
   const overlayColour = OVERLAY_COLOURS[overlay];
 
   return (
@@ -150,10 +152,22 @@ function Hero({ content }) {
       )}
 
       <div
-        className={`relative max-w-4xl mx-auto px-4 ${padding} ${
+        className={`relative max-w-4xl mx-auto px-4 ${padding} ${topPadding} ${
           align === 'left' ? 'text-left' : 'text-center'
         }`}
       >
+        {video && (
+          // preload="none": the file is about 1GB, so fetch nothing until play.
+          <video
+            className="block w-full aspect-video bg-black rounded-lg shadow-2xl mb-10"
+            src={video.src}
+            poster={video.poster}
+            aria-label={video.title}
+            controls
+            playsInline
+            preload="none"
+          />
+        )}
         {heading && (
           <h1 className="text-4xl md:text-6xl font-extrabold leading-tight mb-4">{heading}</h1>
         )}
@@ -798,21 +812,24 @@ const RENDERERS = {
   blogGrid: BlogGrid,
 };
 
-export function Block({ block }) {
+export function Block({ block, video }) {
   const Component = RENDERERS[block.type];
 
   // An unknown type means the database has a block this build doesn't know
   // about yet. Skip it rather than crashing the page.
   if (!Component) return null;
 
-  return <Component content={block.content ?? {}} />;
+  return <Component content={block.content ?? {}} video={video} />;
 }
 
-export default function BlockRenderer({ blocks = [] }) {
+export default function BlockRenderer({ blocks = [], heroVideo }) {
+  // Only the first hero gets the video, however many the page has.
+  const firstHero = blocks.find((block) => block.type === 'hero');
+
   return (
     <>
       {blocks.map((block) => (
-        <Block key={block.id} block={block} />
+        <Block key={block.id} block={block} video={block === firstHero ? heroVideo : undefined} />
       ))}
     </>
   );

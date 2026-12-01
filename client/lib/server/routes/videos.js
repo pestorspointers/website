@@ -2,7 +2,6 @@ import { Router } from '../router.js';
 import {
   S3Client,
   PutObjectCommand,
-  GetObjectCommand,
   HeadObjectCommand,
   DeleteObjectCommand,
   ListObjectsV2Command,
@@ -17,6 +16,7 @@ import { badRequest, forbidden, notFound } from '../lib/http.js';
 import { canAccessVideo, isAdmin } from '../services/access.js';
 import { uploadedSourceIds } from '../services/sources.js';
 import { signCloudFrontUrl } from '../services/cloudfront.js';
+import { signSourceUrl } from '../services/sourceUrl.js';
 import { submitTranscodeJob, getTranscodeJobStatus, hlsKeyFor } from '../services/mediaconvert.js';
 import { awsClientConfig } from '../lib/awsConfig.js';
 
@@ -36,33 +36,6 @@ function s3() {
 /** Where the untouched upload lives, before MediaConvert ever sees it. */
 function rawKeyFor(videoId) {
   return `uploads/raw/${videoId}/original.mp4`;
-}
-
-/**
- * A playable URL for an original upload.
- *
- * CloudFront whenever it is configured, so these bytes come from the CDN like
- * everything else and are cached near the viewer. The presigned S3 URL is a
- * development fallback for machines with no CloudFront key pair.
- */
-async function signSourceUrl(key, expiresIn) {
-  const cloudFrontReady =
-    process.env.CLOUDFRONT_DOMAIN &&
-    process.env.CLOUDFRONT_KEY_PAIR_ID &&
-    process.env.CLOUDFRONT_PRIVATE_KEY;
-
-  if (cloudFrontReady) {
-    try {
-      return signCloudFrontUrl(key, expiresIn);
-    } catch (err) {
-      // A malformed key pair would otherwise take down playback entirely. S3
-      // can serve the same object directly, so fall back and make the reason
-      // loud rather than leaving customers with a broken player.
-      console.error('CloudFront signing failed, serving from S3 instead:', err.message);
-    }
-  }
-
-  return getSignedUrl(s3(), new GetObjectCommand({ Bucket: bucket(), Key: key }), { expiresIn });
 }
 
 async function objectExists(key) {

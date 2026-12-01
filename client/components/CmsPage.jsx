@@ -4,6 +4,15 @@ import PublicFooter from '@/components/PublicFooter';
 import BlockRenderer from '@/components/blocks/BlockRenderer';
 import { getPage } from '@/lib/pages';
 
+/** Videos shown inside a page's hero, above its headline. */
+const HERO_VIDEOS = {
+  home: {
+    src: '/api/home-video',
+    poster: '/mirror/video-thumb.jpg',
+    title: "Introduction to Pestor's Pointers",
+  },
+};
+
 /**
  * Renders a page built in the admin page builder. The three system pages
  * (home, about, contact) each map to a route that hands its slug to this.
@@ -17,7 +26,7 @@ export default async function CmsPage({ slug }) {
 
       <main className="min-h-[40vh]">
         {page?.blocks?.length ? (
-          <BlockRenderer blocks={page.blocks} />
+          <BlockRenderer blocks={page.blocks} heroVideo={HERO_VIDEOS[slug]} />
         ) : (
           <EmptyState slug={slug} missing={!page} />
         )}
