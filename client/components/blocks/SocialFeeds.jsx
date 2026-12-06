@@ -9,7 +9,7 @@ export default async function SocialFeeds() {
     <section className="bg-white text-[#161E2A] py-8 md:py-10">
       <div className="max-w-3xl mx-auto px-4">
         <h2 className="text-3xl md:text-4xl font-bold text-center mb-2">Watch the latest</h2>
-        <p className="text-center text-gray-600 mb-6">My newest video, straight from YouTube.</p>
+        <p className="text-center text-gray-600 mb-6">Watch the latest video on going (From Stuck to Significant).</p>
 
         {youtube ? (
           <>

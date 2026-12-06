@@ -132,7 +132,7 @@ function Hero({ content, video }) {
     compact = false,
   } = content;
 
-  const padding = compact ? 'py-12 md:py-14' : { large: 'py-28 md:py-36', medium: 'py-24', small: 'py-20' }[size] ?? 'py-24';
+  const padding = compact ? 'py-10 md:py-12' : { large: 'py-28 md:py-36', medium: 'py-24', small: 'py-20' }[size] ?? 'py-24';
   // With a video on top, the usual tall top padding would push it down the page.
   const topPadding = video ? '!pt-8 md:!pt-10' : '';
   const overlayColour = OVERLAY_COLOURS[overlay];
@@ -210,6 +210,7 @@ function RichText({ content }) {
     background = 'white',
     size,
     compact = false,
+    flushTop = false,
   } = content;
 
   const dark = isDark(background);
@@ -218,7 +219,10 @@ function RichText({ content }) {
   const imageGap = compact ? 'mb-6' : 'mb-10';
 
   return (
-    <Section background={background} className={compact ? 'py-8 md:py-10' : 'py-16 md:py-20'}>
+    <Section
+      background={background}
+      className={`${compact ? 'py-8 md:py-10' : 'py-16 md:py-20'} ${flushTop ? '!pt-4 md:!pt-5' : ''}`}
+    >
       <div className={`max-w-3xl mx-auto px-4 ${align === 'center' ? 'text-center' : ''}`}>
         {image ? (
           // eslint-disable-next-line @next/next/no-img-element
@@ -252,7 +256,7 @@ function RichText({ content }) {
         <Prose
           text={body}
           className={`${compact ? 'space-y-4' : 'space-y-5'} ${boxed ? `${boxClasses} rounded-2xl ${compact ? 'p-6 md:p-8' : 'p-8 md:p-10'} text-left` : ''}`}
-          paragraphClassName={`text-lg ${dark ? 'text-gray-200' : 'text-gray-700'}`}
+          paragraphClassName={`text-lg ${dark && !boxed ? 'text-gray-200' : 'text-gray-700'}`}
         />
       </div>
     </Section>
@@ -462,7 +466,7 @@ function Cta({ content }) {
   const dark = isDark(background);
 
   return (
-    <Section background={background} className={compact ? 'py-10 md:py-12' : 'py-20'}>
+    <Section background={background} className={compact ? 'py-8 md:py-10' : 'py-20'}>
       <div className={`max-w-3xl mx-auto px-4 ${align === 'left' ? 'text-left' : 'text-center'}`}>
         <SectionHeading dark={dark} className="mb-3">
           {heading}

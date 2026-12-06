@@ -41,7 +41,7 @@ const BEFORE_LAST = {
       src="/mirror/extra-9061f2.jpg"
       alt="Jeremy Pestor of S.i.T.i.N.G. Outreach — Standing In The Increasingly Neglected Gap"
       maxWidth="max-w-2xl"
-      background="bg-[#f53100]"
+      background="bg-[#a9d3ff]"
       compact
     />
   ),
@@ -55,10 +55,19 @@ const BEFORE_LAST = {
 const compact = (block) => ({ ...block, content: { ...block.content, compact: true } });
 
 const BLOCK_OVERRIDES = {
-  // Tighter spacing on Home, so "Something's Missing" and "Your Solution" sit close.
-  home: (block) => (['imageText', 'cards'].includes(block.type) ? compact(block) : block),
+  // The same tight spacing between every section on Home.
+  home: compact,
   contact: (block) => (block.type === 'hero' ? block : compact(block)),
-  'stay-connected': (block) => (block.type === 'hero' ? block : compact(block)),
+  'stay-connected': (block) => {
+    if (block.type === 'hero') return block;
+    const next = compact(block);
+    // "Follow along": YouTube has its own section below, so it's left out here.
+    if (/^follow along$/i.test(next.content.heading ?? '')) {
+      next.content.body =
+        "Follow Pestor's Pointers on Instagram, TikTok, and Facebook/Meta for daily life advice and encouraging content.";
+    }
+    return next;
+  },
   about: (block) => {
     // A shorter hero, so the page gets going sooner.
     if (block.type === 'hero') return compact(block);
@@ -67,7 +76,12 @@ const BLOCK_OVERRIDES = {
     const content = { ...block.content, compact: true };
     // The passion paragraph sits in a white box on the light blue.
     if (content.image === '/mirror/jeremy-portrait.jpg') {
-      Object.assign(content, { background: 'navy', boxed: true });
+      // flushTop brings the round portrait up closer to the hero.
+      Object.assign(content, { background: 'navy', boxed: true, flushTop: true });
+    }
+    // "This program focuses on rebuilding from the inside out" sits on brand red.
+    if (/rebuilding from the inside out/i.test(content.heading ?? '')) {
+      Object.assign(content, { background: 'accent', boxed: true });
     }
     // "• confidence" in the "This program focuses…" list starts with a capital.
     if (typeof content.body === 'string') {
