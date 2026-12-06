@@ -58,6 +58,20 @@ const BLOCK_OVERRIDES = {
   },
 };
 
+/**
+ * Section order changes. On Home, the video hero (VSL through the quiz button)
+ * moves down to sit right above the closing "Ready to stop overthinking" call
+ * to action, so "Feel Like Something's Missing" and "Your Solution" lead.
+ */
+const BLOCK_ORDER = {
+  home: (blocks) => {
+    const hero = blocks.find((block) => block.type === 'hero');
+    if (!hero || blocks.length < 3) return blocks;
+    const rest = blocks.filter((block) => block !== hero);
+    return [...rest.slice(0, -1), hero, rest.at(-1)];
+  },
+};
+
 /** Sections added after a page's last block, e.g. under Stay Connected's links. */
 const PAGE_END = {
   'stay-connected': () => <SocialFeeds />,
@@ -69,6 +83,9 @@ const PAGE_END = {
  */
 export default async function CmsPage({ slug }) {
   const page = await getPage(slug);
+  let blocks = page?.blocks ?? [];
+  if (BLOCK_OVERRIDES[slug]) blocks = blocks.map(BLOCK_OVERRIDES[slug]);
+  if (BLOCK_ORDER[slug]) blocks = BLOCK_ORDER[slug](blocks);
 
   return (
     <>
@@ -77,7 +94,7 @@ export default async function CmsPage({ slug }) {
       <main className="min-h-[40vh]">
         {page?.blocks?.length ? (
           <BlockRenderer
-            blocks={BLOCK_OVERRIDES[slug] ? page.blocks.map(BLOCK_OVERRIDES[slug]) : page.blocks}
+            blocks={blocks}
             heroVideo={HERO_VIDEOS[slug]}
             afterHero={AFTER_HERO[slug]?.()}
           />
