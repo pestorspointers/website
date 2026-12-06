@@ -4,6 +4,7 @@ import PublicFooter from '@/components/PublicFooter';
 import BlockRenderer from '@/components/blocks/BlockRenderer';
 import VideoShowcase from '@/components/blocks/VideoShowcase';
 import PageImage from '@/components/blocks/PageImage';
+import SocialFeeds from '@/components/blocks/SocialFeeds';
 import { getPage } from '@/lib/pages';
 
 /** Videos shown inside a page's hero, above its headline. */
@@ -32,9 +33,15 @@ const AFTER_HERO = {
       src="/mirror/extra-9061f2.jpg"
       alt="Jeremy Pestor of S.i.T.i.N.G. Outreach — Standing In The Increasingly Neglected Gap"
       maxWidth="max-w-2xl"
+      background="bg-[#fdd6d1]"
     />
   ),
   contact: () => <PageImage src="/mirror/contact-jeremy.jpg" alt="Jeremy Pestor" />,
+};
+
+/** Sections added after a page's last block, e.g. under Stay Connected's links. */
+const PAGE_END = {
+  'stay-connected': () => <SocialFeeds />,
 };
 
 /**
@@ -58,6 +65,7 @@ export default async function CmsPage({ slug }) {
         ) : (
           <EmptyState slug={slug} missing={!page} />
         )}
+        {page?.blocks?.length > 0 && PAGE_END[slug]?.()}
       </main>
 
       <PublicFooter />
