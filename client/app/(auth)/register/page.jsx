@@ -1,12 +1,24 @@
 'use client';
 
-import { useState } from 'react';
-import { useRouter } from 'next/navigation';
+import { Suspense, useState } from 'react';
+import { useRouter, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import { createClient } from '@/lib/supabase/client';
+import { safeNext } from '@/lib/safeNext';
 
 export default function RegisterPage() {
+  return (
+    <Suspense fallback={<div className="bg-white p-8 rounded-lg border">Loading…</div>}>
+      <RegisterForm />
+    </Suspense>
+  );
+}
+
+function RegisterForm() {
   const router = useRouter();
+  // Where to go once the account exists, e.g. back to a course to buy it.
+  const next = safeNext(useSearchParams().get('next'));
+  const loginHref = `/login?next=${encodeURIComponent(next)}`;
 
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
@@ -36,7 +48,7 @@ export default function RegisterPage() {
       password,
       options: {
         data: { full_name: fullName },
-        emailRedirectTo: `${window.location.origin}/auth/callback?next=/dashboard`,
+        emailRedirectTo: `${window.location.origin}/auth/callback?next=${encodeURIComponent(next)}`,
       },
     });
 
@@ -55,7 +67,7 @@ export default function RegisterPage() {
     }
 
     router.refresh();
-    router.push('/dashboard');
+    router.push(next);
   };
 
   if (checkEmail) {
@@ -64,9 +76,9 @@ export default function RegisterPage() {
         <h1 className="text-2xl font-bold mb-3">Check your email</h1>
         <p className="text-gray-600 text-sm leading-relaxed">
           We sent a confirmation link to <strong>{email}</strong>. Click it to activate your
-          account, then you can sign in.
+          account and you&apos;ll be brought straight back here.
         </p>
-        <Link href="/login" className="inline-block mt-6 text-sm underline font-medium">
+        <Link href={loginHref} className="inline-block mt-6 text-sm underline font-medium">
           Back to sign in
         </Link>
       </div>
@@ -153,7 +165,7 @@ export default function RegisterPage() {
 
       <p className="mt-4 text-sm text-center text-gray-600">
         Have an account?{' '}
-        <Link href="/login" className="underline font-medium">
+        <Link href={loginHref} className="underline font-medium">
           Sign in
         </Link>
       </p>

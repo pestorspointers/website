@@ -135,6 +135,7 @@ export default async function CourseDetailPage({ params, searchParams }) {
                   courseId={course.id}
                   slug={course.slug}
                   isAuthenticated={Boolean(user)}
+                  autoStart={searchParams?.buy === '1'}
                 />
 
                 <p className="text-xs text-gray-400 text-center mt-4">

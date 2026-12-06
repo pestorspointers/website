@@ -17,6 +17,7 @@
  */
 
 import { createClient } from './supabase/server';
+import { withThumbnail } from './courseThumbnails';
 
 /** snake_case → camelCase, matching what the API used to return. */
 const camel = (s) => s.replace(/_([a-z0-9])/g, (_m, c) => c.toUpperCase());
@@ -103,7 +104,7 @@ export async function fetchCourses() {
     []
   );
   return rows.map((row) => ({
-    ...camelize({ ...row, videos: undefined }),
+    ...withThumbnail(camelize({ ...row, videos: undefined })),
     videoCount: row.videos?.[0]?.count ?? 0,
   }));
 }
@@ -142,7 +143,7 @@ export async function fetchCourse(slug) {
 
   const { videos, ...course } = row;
   return {
-    ...camelize(course),
+    ...withThumbnail(camelize(course)),
     videos: (videos ?? [])
       .filter((v) => v.is_published)
       .sort(byPosition)

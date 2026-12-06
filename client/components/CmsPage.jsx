@@ -3,6 +3,7 @@ import PublicNav from '@/components/PublicNav';
 import PublicFooter from '@/components/PublicFooter';
 import BlockRenderer from '@/components/blocks/BlockRenderer';
 import VideoShowcase from '@/components/blocks/VideoShowcase';
+import PageImage from '@/components/blocks/PageImage';
 import { getPage } from '@/lib/pages';
 
 /** Videos shown inside a page's hero, above its headline. */
@@ -14,12 +15,25 @@ const HERO_VIDEOS = {
   },
 };
 
-/** Free video grids shown directly under a page's hero. */
-const VIDEO_SECTIONS = {
-  'discover-more': {
-    heading: 'Watch & Discover More',
-    videos: ['my-story', 'my-method', 'common-objections', 'testimonials'],
-  },
+/**
+ * Sections shown directly under a page's hero: the Discover More videos, and
+ * pictures from the Kajabi pages that the page builder copy didn't include.
+ */
+const AFTER_HERO = {
+  'discover-more': () => (
+    <VideoShowcase
+      heading="Watch & Discover More"
+      videos={['my-story', 'my-method', 'common-objections', 'testimonials']}
+    />
+  ),
+  about: () => (
+    <PageImage
+      src="/mirror/extra-9061f2.jpg"
+      alt="Jeremy Pestor of S.i.T.i.N.G. Outreach — Standing In The Increasingly Neglected Gap"
+      maxWidth="max-w-2xl"
+    />
+  ),
+  contact: () => <PageImage src="/mirror/contact-jeremy.jpg" alt="Jeremy Pestor" />,
 };
 
 /**
@@ -38,7 +52,7 @@ export default async function CmsPage({ slug }) {
           <BlockRenderer
             blocks={page.blocks}
             heroVideo={HERO_VIDEOS[slug]}
-            afterHero={VIDEO_SECTIONS[slug] && <VideoShowcase {...VIDEO_SECTIONS[slug]} />}
+            afterHero={AFTER_HERO[slug]?.()}
           />
         ) : (
           <EmptyState slug={slug} missing={!page} />

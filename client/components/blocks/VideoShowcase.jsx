@@ -1,11 +1,8 @@
 import { PUBLIC_VIDEOS } from '@/lib/server/publicVideos';
 
 /**
- * A grid of free videos from PUBLIC_VIDEOS, in the order given.
- *
- * preload="metadata" plus #t=1 makes the browser show a frame from each video
- * as its thumbnail. These files keep their index at the start, so that costs
- * well under a megabyte each rather than downloading the video.
+ * A grid of free videos from PUBLIC_VIDEOS, in the order given. Each shows its
+ * Kajabi thumbnail and downloads nothing until someone presses play.
  */
 export default function VideoShowcase({ heading, videos = [] }) {
   const items = videos.filter((name) => PUBLIC_VIDEOS[name]);
@@ -22,11 +19,12 @@ export default function VideoShowcase({ heading, videos = [] }) {
             <figure key={name}>
               <video
                 className="block w-full aspect-video bg-black rounded-lg shadow-lg"
-                src={`/api/public-video/${name}#t=1`}
+                src={`/api/public-video/${name}`}
+                poster={PUBLIC_VIDEOS[name].poster}
                 aria-label={PUBLIC_VIDEOS[name].title}
                 controls
                 playsInline
-                preload="metadata"
+                preload="none"
               />
               <figcaption className="mt-4 text-xl font-bold text-center">
                 {PUBLIC_VIDEOS[name].title}

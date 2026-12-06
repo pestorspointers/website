@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { createClient } from '@/lib/supabase/server';
+import { safeNext } from '@/lib/safeNext';
 
 /**
  * Where Supabase's emailed links land — account confirmation, magic links and
@@ -17,7 +18,7 @@ export async function GET(request) {
     if (!error) {
       // Only ever redirect within this site — an open redirect here would be
       // handing attackers a trusted-looking link.
-      const target = next.startsWith('/') ? next : '/dashboard';
+      const target = safeNext(next);
       return NextResponse.redirect(`${origin}${target}`);
     }
   }

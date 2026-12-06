@@ -4,11 +4,12 @@ import { Suspense, useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import { createClient } from '@/lib/supabase/client';
+import { safeNext } from '@/lib/safeNext';
 
 function LoginForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const next = searchParams.get('next') || '/dashboard';
+  const next = safeNext(searchParams.get('next'));
 
   // /auth/callback and /auth/confirm bounce dead links back here.
   const linkError =
@@ -101,7 +102,7 @@ function LoginForm() {
 
       <p className="mt-4 text-sm text-center text-gray-600">
         No account?{' '}
-        <Link href="/register" className="underline font-medium">
+        <Link href={`/register?next=${encodeURIComponent(next)}`} className="underline font-medium">
           Create one
         </Link>
       </p>
