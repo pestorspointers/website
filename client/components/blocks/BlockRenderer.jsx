@@ -333,11 +333,6 @@ function Cards({ content }) {
                       alt={card.title ?? ''}
                       className="w-full h-full object-cover"
                     />
-                    {card.eyebrow && (
-                      <p className="absolute bottom-0 left-0 p-5 text-5xl font-black text-white/30 leading-none">
-                        {card.eyebrow}
-                      </p>
-                    )}
                   </div>
                 )}
                 <div className={`${cardClasses} p-6 flex-1`}>
