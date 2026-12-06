@@ -33,10 +33,22 @@ const AFTER_HERO = {
       src="/mirror/extra-9061f2.jpg"
       alt="Jeremy Pestor of S.i.T.i.N.G. Outreach — Standing In The Increasingly Neglected Gap"
       maxWidth="max-w-2xl"
-      background="bg-[#fdd6d1]"
+      background="bg-[#f53100]"
     />
   ),
   contact: () => <PageImage src="/mirror/contact-jeremy.jpg" alt="Jeremy Pestor" />,
+};
+
+/**
+ * Colour changes to sections stored in the page builder. On About, the
+ * "My passion is helping people" section with Jeremy's portrait sits on the
+ * site's light blue ("navy" is the light-blue option's stored name).
+ */
+const BLOCK_OVERRIDES = {
+  about: (block) =>
+    block.content?.image === '/mirror/jeremy-portrait.jpg'
+      ? { ...block, content: { ...block.content, background: 'navy' } }
+      : block,
 };
 
 /** Sections added after a page's last block, e.g. under Stay Connected's links. */
@@ -58,7 +70,7 @@ export default async function CmsPage({ slug }) {
       <main className="min-h-[40vh]">
         {page?.blocks?.length ? (
           <BlockRenderer
-            blocks={page.blocks}
+            blocks={BLOCK_OVERRIDES[slug] ? page.blocks.map(BLOCK_OVERRIDES[slug]) : page.blocks}
             heroVideo={HERO_VIDEOS[slug]}
             afterHero={AFTER_HERO[slug]?.()}
           />
