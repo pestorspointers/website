@@ -17,6 +17,12 @@ const nextConfig = {
         destination: '/courses',
         permanent: true,
       },
+      // The self-discovery quiz ends on the old Kajabi course offerings page.
+      {
+        source: '/course-offerings-page/:rest*',
+        destination: '/courses',
+        permanent: false,
+      },
     ];
   },
 };
