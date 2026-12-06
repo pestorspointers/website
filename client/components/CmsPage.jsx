@@ -2,6 +2,7 @@ import Link from 'next/link';
 import PublicNav from '@/components/PublicNav';
 import PublicFooter from '@/components/PublicFooter';
 import BlockRenderer from '@/components/blocks/BlockRenderer';
+import VideoShowcase from '@/components/blocks/VideoShowcase';
 import { getPage } from '@/lib/pages';
 
 /** Videos shown inside a page's hero, above its headline. */
@@ -10,6 +11,14 @@ const HERO_VIDEOS = {
     src: '/api/home-video',
     poster: '/mirror/video-thumb.jpg',
     title: "Introduction to Pestor's Pointers",
+  },
+};
+
+/** Free video grids shown directly under a page's hero. */
+const VIDEO_SECTIONS = {
+  'discover-more': {
+    heading: 'Watch & Discover More',
+    videos: ['my-story', 'my-method', 'common-objections', 'testimonials'],
   },
 };
 
@@ -26,7 +35,11 @@ export default async function CmsPage({ slug }) {
 
       <main className="min-h-[40vh]">
         {page?.blocks?.length ? (
-          <BlockRenderer blocks={page.blocks} heroVideo={HERO_VIDEOS[slug]} />
+          <BlockRenderer
+            blocks={page.blocks}
+            heroVideo={HERO_VIDEOS[slug]}
+            afterHero={VIDEO_SECTIONS[slug] && <VideoShowcase {...VIDEO_SECTIONS[slug]} />}
+          />
         ) : (
           <EmptyState slug={slug} missing={!page} />
         )}

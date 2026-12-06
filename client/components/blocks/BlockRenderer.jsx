@@ -1,3 +1,4 @@
+import { Fragment } from 'react';
 import Link from 'next/link';
 import { fetchCourses, fetchTiers, fetchPosts } from '@/lib/publicData';
 
@@ -827,14 +828,17 @@ export function Block({ block, video }) {
   return <Component content={block.content ?? {}} video={video} />;
 }
 
-export default function BlockRenderer({ blocks = [], heroVideo }) {
+export default function BlockRenderer({ blocks = [], heroVideo, afterHero }) {
   // Only the first hero gets the video, however many the page has.
   const firstHero = blocks.find((block) => block.type === 'hero');
 
   return (
     <>
       {blocks.map((block) => (
-        <Block key={block.id} block={block} video={block === firstHero ? heroVideo : undefined} />
+        <Fragment key={block.id}>
+          <Block block={block} video={block === firstHero ? heroVideo : undefined} />
+          {block === firstHero && afterHero}
+        </Fragment>
       ))}
     </>
   );
