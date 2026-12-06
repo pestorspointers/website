@@ -136,6 +136,12 @@ export default function AdminCourseEditPage() {
     saveVideoOrder(next);
   };
 
+  // Sends a video straight to the top; everything else keeps its order below it.
+  const moveToTop = (index) => {
+    if (index <= 0) return;
+    saveVideoOrder([videos[index], ...videos.slice(0, index), ...videos.slice(index + 1)]);
+  };
+
   const toggleTier = async (tierId) => {
     const next = tierIds.includes(tierId)
       ? tierIds.filter((t) => t !== tierId)
@@ -318,6 +324,16 @@ export default function AdminCourseEditPage() {
                     </p>
                   </div>
                   <div className="flex gap-1 shrink-0">
+                    <button
+                      type="button"
+                      onClick={() => moveToTop(index)}
+                      disabled={index === 0}
+                      className="px-2 py-1 text-xs border rounded bg-white disabled:opacity-30"
+                      aria-label="Move to top"
+                      title="Move to top"
+                    >
+                      ⤒ Top
+                    </button>
                     <button
                       type="button"
                       onClick={() => move(index, -1)}
