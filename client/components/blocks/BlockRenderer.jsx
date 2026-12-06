@@ -12,21 +12,24 @@ import { fetchCourses, fetchTiers, fetchPosts } from '@/lib/publicData';
 
 // ─── Shared bits ─────────────────────────────────────────────────────────────
 
+// The light blue Kajabi used behind its sections. Dark text reads on it, white doesn't.
+const LIGHT_BLUE = '#a9d3ff';
+
 const BACKGROUND_CLASSES = {
   white: 'bg-white text-[#161E2A]',
   light: 'bg-gray-50 text-[#161E2A]',
-  navy: 'bg-[#100566] text-white',
+  navy: 'bg-[#a9d3ff] text-[#161E2A]',
   dark: 'bg-[#161E2A] text-white',
   accent: 'bg-[#f53100] text-white',
 };
 
 const OVERLAY_COLOURS = {
-  navy: '#100566',
+  navy: LIGHT_BLUE,
   dark: '#161E2A',
   accent: '#f53100',
 };
 
-const isDark = (background) => background === 'navy' || background === 'dark' || background === 'accent';
+const isDark = (background) => background === 'dark' || background === 'accent';
 
 function Section({ background = 'white', className = '', children }) {
   return (
@@ -130,10 +133,12 @@ function Hero({ content, video }) {
   // With a video on top, the usual tall top padding would push it down the page.
   const topPadding = video ? '!pt-8 md:!pt-10' : '';
   const overlayColour = OVERLAY_COLOURS[overlay];
+  // Light blue behind the text, either as the overlay or as the plain fill.
+  const lightHero = backgroundImage ? overlay === 'navy' : !overlayColour || overlay === 'navy';
 
   return (
     <section
-      className="relative text-white overflow-hidden"
+      className={`relative overflow-hidden ${lightHero ? 'text-[#161E2A]' : 'text-white'}`}
       style={
         backgroundImage
           ? {
@@ -172,13 +177,13 @@ function Hero({ content, video }) {
           <h1 className="text-4xl md:text-6xl font-extrabold leading-tight mb-4">{heading}</h1>
         )}
         {subheading && (
-          <p className="text-xl md:text-2xl font-semibold text-blue-100 mb-8">{subheading}</p>
+          <p className={`text-xl md:text-2xl font-semibold mb-8 ${lightHero ? 'text-[#161E2A]/85' : 'text-blue-100'}`}>{subheading}</p>
         )}
         {bodyHeading && <h2 className="text-2xl md:text-3xl font-bold mb-3">{bodyHeading}</h2>}
         <Prose
           text={body}
           className="space-y-4 mb-10"
-          paragraphClassName="text-lg text-blue-100/90"
+          paragraphClassName={`text-lg ${lightHero ? 'text-[#161E2A]/85' : 'text-blue-100/90'}`}
         />
         <Button href={ctaHref}>{ctaLabel}</Button>
       </div>
@@ -298,11 +303,11 @@ function Cards({ content }) {
 
   const cardClasses = {
     white: 'bg-white text-[#161E2A]',
-    navy: 'bg-[#100566] text-white',
+    navy: 'bg-[#a9d3ff] text-[#161E2A]',
     light: 'bg-gray-100 text-[#161E2A]',
   }[cardStyle];
 
-  const bodyClasses = cardStyle === 'navy' ? 'text-blue-100' : 'text-gray-600';
+  const bodyClasses = cardStyle === 'navy' ? 'text-[#161E2A]/80' : 'text-gray-600';
 
   return (
     <Section background={background} className="py-20">
@@ -524,18 +529,18 @@ function LinkCards({ content }) {
             const external = /^https?:\/\//.test(card.href ?? '');
             const inner = (
               <>
-                <p className="font-semibold text-sm text-[#161E2A] group-hover:text-white transition-colors">
+                <p className="font-semibold text-sm text-[#161E2A] transition-colors">
                   {card.title}
                 </p>
                 {card.subtitle && (
-                  <p className="text-xs text-gray-400 mt-1 group-hover:text-blue-200 transition-colors">
+                  <p className="text-xs text-gray-400 mt-1 group-hover:text-[#161E2A]/70 transition-colors">
                     {card.subtitle}
                   </p>
                 )}
               </>
             );
             const className =
-              'block bg-gray-50 rounded-xl p-5 hover:bg-[#100566] transition-colors group text-center';
+              'block bg-gray-50 rounded-xl p-5 hover:bg-[#a9d3ff] transition-colors group text-center';
 
             return external ? (
               <a

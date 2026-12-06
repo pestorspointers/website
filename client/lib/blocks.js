@@ -13,7 +13,7 @@
 export const BACKGROUNDS = [
   { value: 'white', label: 'White' },
   { value: 'light', label: 'Light grey' },
-  { value: 'navy', label: 'Deep blue' },
+  { value: 'navy', label: 'Light blue' },
   { value: 'dark', label: 'Charcoal' },
   { value: 'accent', label: 'Orange' },
 ];
@@ -57,7 +57,7 @@ export const BLOCK_TYPES = {
         type: 'select',
         label: 'Image tint',
         options: [
-          { value: 'navy', label: 'Deep blue' },
+          { value: 'navy', label: 'Light blue' },
           { value: 'dark', label: 'Charcoal' },
           { value: 'accent', label: 'Orange' },
           { value: 'none', label: 'No tint' },
@@ -184,7 +184,7 @@ export const BLOCK_TYPES = {
         label: 'Card colour',
         options: [
           { value: 'white', label: 'White' },
-          { value: 'navy', label: 'Deep blue' },
+          { value: 'navy', label: 'Light blue' },
           { value: 'light', label: 'Light grey' },
         ],
       },
