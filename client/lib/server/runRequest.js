@@ -41,11 +41,15 @@ export async function runRequest(router, { method = 'GET', path, query = {}, hea
     // HttpError carries its own status; anything else is a real bug, so it gets
     // logged and reported as a 500 without leaking the message. This is what
     // the Express error handler in `server/src/index.js` did.
+    // A deliberate HttpError (such as 503 "payments aren't set up yet") keeps
+    // its message so the visitor sees what is wrong; only unexpected errors
+    // are hidden behind the generic text.
+    const deliberate = Boolean(err?.status);
     const status = err?.status ?? 500;
     if (status >= 500) console.error(err);
     return {
       status,
-      body: { error: status >= 500 ? 'Internal server error' : err.message },
+      body: { error: deliberate ? err.message : 'Internal server error' },
     };
   }
 }
