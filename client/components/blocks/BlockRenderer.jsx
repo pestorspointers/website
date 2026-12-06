@@ -153,7 +153,11 @@ function Hero({ content, video }) {
       {backgroundImage && overlayColour && (
         <div
           className="absolute inset-0"
-          style={{ backgroundColor: overlayColour, opacity: Number(overlayOpacity) / 100 }}
+          style={{
+            backgroundColor: overlayColour,
+            // Kajabi's homepage hid the photo under solid colour behind its video.
+            opacity: video?.solidBackground ? 1 : Number(overlayOpacity) / 100,
+          }}
         />
       )}
 

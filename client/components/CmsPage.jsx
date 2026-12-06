@@ -12,6 +12,7 @@ const HERO_VIDEOS = {
     src: '/api/home-video',
     poster: '/mirror/video-thumb.jpg',
     title: "Introduction to Pestor's Pointers",
+    solidBackground: true,
   },
 };
 
