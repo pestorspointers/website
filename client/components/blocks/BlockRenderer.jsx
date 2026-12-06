@@ -207,12 +207,16 @@ function RichText({ content }) {
     align = 'left',
     background = 'white',
     size,
+    compact = false,
   } = content;
 
   const dark = isDark(background);
+  // On a coloured section the box is white, so it stands out as a card.
+  const boxClasses = background === 'white' ? 'bg-gray-50' : 'bg-white shadow-md';
+  const imageGap = compact ? 'mb-6' : 'mb-10';
 
   return (
-    <Section background={background} className="py-16 md:py-20">
+    <Section background={background} className={compact ? 'py-8 md:py-10' : 'py-16 md:py-20'}>
       <div className={`max-w-3xl mx-auto px-4 ${align === 'center' ? 'text-center' : ''}`}>
         {image ? (
           // eslint-disable-next-line @next/next/no-img-element
@@ -221,8 +225,8 @@ function RichText({ content }) {
             alt=""
             className={
               imageStyle === 'avatar'
-                ? 'w-40 h-40 rounded-full object-cover mx-auto mb-10'
-                : 'w-full rounded-2xl object-cover mb-10'
+                ? `w-40 h-40 rounded-full object-cover mx-auto ${imageGap}`
+                : `w-full rounded-2xl object-cover ${imageGap}`
             }
           />
         ) : (
@@ -245,7 +249,7 @@ function RichText({ content }) {
 
         <Prose
           text={body}
-          className={`space-y-5 ${boxed ? 'bg-gray-50 rounded-2xl p-8 md:p-10 text-left' : ''}`}
+          className={`${compact ? 'space-y-4' : 'space-y-5'} ${boxed ? `${boxClasses} rounded-2xl ${compact ? 'p-6 md:p-8' : 'p-8 md:p-10'} text-left` : ''}`}
           paragraphClassName={`text-lg ${dark ? 'text-gray-200' : 'text-gray-700'}`}
         />
       </div>

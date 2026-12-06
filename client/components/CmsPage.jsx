@@ -34,6 +34,7 @@ const AFTER_HERO = {
       alt="Jeremy Pestor of S.i.T.i.N.G. Outreach — Standing In The Increasingly Neglected Gap"
       maxWidth="max-w-2xl"
       background="bg-[#f53100]"
+      compact
     />
   ),
   contact: () => <PageImage src="/mirror/contact-jeremy.jpg" alt="Jeremy Pestor" />,
@@ -45,10 +46,16 @@ const AFTER_HERO = {
  * site's light blue ("navy" is the light-blue option's stored name).
  */
 const BLOCK_OVERRIDES = {
-  about: (block) =>
-    block.content?.image === '/mirror/jeremy-portrait.jpg'
-      ? { ...block, content: { ...block.content, background: 'navy' } }
-      : block,
+  about: (block) => {
+    if (block.type !== 'richText') return block;
+    // Tighter spacing on About, so the page reads as one piece.
+    const content = { ...block.content, compact: true };
+    // The passion paragraph sits in a white box on the light blue.
+    if (content.image === '/mirror/jeremy-portrait.jpg') {
+      Object.assign(content, { background: 'navy', boxed: true });
+    }
+    return { ...block, content };
+  },
 };
 
 /** Sections added after a page's last block, e.g. under Stay Connected's links. */
