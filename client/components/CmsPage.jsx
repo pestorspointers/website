@@ -28,6 +28,14 @@ const AFTER_HERO = {
       videos={['my-story', 'my-method', 'common-objections', 'testimonials']}
     />
   ),
+  contact: () => <PageImage src="/mirror/contact-jeremy.jpg" alt="Jeremy Pestor" compact />,
+};
+
+/**
+ * Sections shown just above a page's last block. On About, the S.i.T.i.N.G.
+ * photo sits between "This program focuses…" and "Ready to take your next step?".
+ */
+const BEFORE_LAST = {
   about: () => (
     <PageImage
       src="/mirror/extra-9061f2.jpg"
@@ -37,7 +45,6 @@ const AFTER_HERO = {
       compact
     />
   ),
-  contact: () => <PageImage src="/mirror/contact-jeremy.jpg" alt="Jeremy Pestor" />,
 };
 
 /**
@@ -45,14 +52,26 @@ const AFTER_HERO = {
  * "My passion is helping people" section with Jeremy's portrait sits on the
  * site's light blue ("navy" is the light-blue option's stored name).
  */
+const compact = (block) => ({ ...block, content: { ...block.content, compact: true } });
+
 const BLOCK_OVERRIDES = {
+  // Tighter spacing on Home, so "Something's Missing" and "Your Solution" sit close.
+  home: (block) => (['imageText', 'cards'].includes(block.type) ? compact(block) : block),
+  contact: (block) => (block.type === 'hero' ? block : compact(block)),
+  'stay-connected': (block) => (block.type === 'hero' ? block : compact(block)),
   about: (block) => {
+    // A shorter hero, so the page gets going sooner.
+    if (block.type === 'hero') return compact(block);
     if (block.type !== 'richText') return block;
     // Tighter spacing on About, so the page reads as one piece.
     const content = { ...block.content, compact: true };
     // The passion paragraph sits in a white box on the light blue.
     if (content.image === '/mirror/jeremy-portrait.jpg') {
       Object.assign(content, { background: 'navy', boxed: true });
+    }
+    // "• confidence" in the "This program focuses…" list starts with a capital.
+    if (typeof content.body === 'string') {
+      content.body = content.body.replace(/(^|\n|•\s*)confidence\b/g, "$1Confidence");
     }
     return { ...block, content };
   },
@@ -93,11 +112,23 @@ export default async function CmsPage({ slug }) {
 
       <main className="min-h-[40vh]">
         {page?.blocks?.length ? (
-          <BlockRenderer
-            blocks={blocks}
-            heroVideo={HERO_VIDEOS[slug]}
-            afterHero={AFTER_HERO[slug]?.()}
-          />
+          BEFORE_LAST[slug] && blocks.length > 1 ? (
+            <>
+              <BlockRenderer
+                blocks={blocks.slice(0, -1)}
+                heroVideo={HERO_VIDEOS[slug]}
+                afterHero={AFTER_HERO[slug]?.()}
+              />
+              {BEFORE_LAST[slug]()}
+              <BlockRenderer blocks={blocks.slice(-1)} />
+            </>
+          ) : (
+            <BlockRenderer
+              blocks={blocks}
+              heroVideo={HERO_VIDEOS[slug]}
+              afterHero={AFTER_HERO[slug]?.()}
+            />
+          )
         ) : (
           <EmptyState slug={slug} missing={!page} />
         )}

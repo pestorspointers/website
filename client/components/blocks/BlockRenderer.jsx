@@ -1,4 +1,5 @@
 import { Fragment } from 'react';
+import { SocialIcon } from './socialIcons';
 import Link from 'next/link';
 import { fetchCourses, fetchTiers, fetchPosts } from '@/lib/publicData';
 
@@ -128,9 +129,10 @@ function Hero({ content, video }) {
     align = 'center',
     ctaLabel,
     ctaHref,
+    compact = false,
   } = content;
 
-  const padding = { large: 'py-28 md:py-36', medium: 'py-24', small: 'py-20' }[size] ?? 'py-24';
+  const padding = compact ? 'py-12 md:py-14' : { large: 'py-28 md:py-36', medium: 'py-24', small: 'py-20' }[size] ?? 'py-24';
   // With a video on top, the usual tall top padding would push it down the page.
   const topPadding = video ? '!pt-8 md:!pt-10' : '';
   const overlayColour = OVERLAY_COLOURS[overlay];
@@ -266,12 +268,13 @@ function ImageText({ content }) {
     ctaLabel,
     ctaHref,
     background = 'white',
+    compact = false,
   } = content;
 
   const dark = isDark(background);
 
   return (
-    <Section background={background} className="py-16 md:py-20">
+    <Section background={background} className={compact ? 'py-8 md:py-10' : 'py-16 md:py-20'}>
       <div className="max-w-6xl mx-auto px-4 grid md:grid-cols-2 gap-10 md:gap-14 items-center">
         {image && (
           // eslint-disable-next-line @next/next/no-img-element
@@ -306,6 +309,7 @@ function Cards({ content }) {
     cardStyle = 'white',
     background = 'light',
     cards = [],
+    compact = false,
   } = content;
 
   if (!cards.length) return null;
@@ -319,9 +323,9 @@ function Cards({ content }) {
   const bodyClasses = cardStyle === 'navy' ? 'text-[#161E2A]/80' : 'text-gray-600';
 
   return (
-    <Section background={background} className="py-20">
+    <Section background={background} className={compact ? 'py-8 md:py-10' : 'py-20'}>
       <div className="max-w-6xl mx-auto px-4">
-        <SectionHeading dark={isDark(background)} className="text-center mb-12">
+        <SectionHeading dark={isDark(background)} className={`text-center ${compact ? 'mb-8' : 'mb-12'}`}>
           {heading}
         </SectionHeading>
 
@@ -452,12 +456,13 @@ function Cta({ content }) {
     secondaryCtaHref,
     align = 'center',
     background = 'white',
+    compact = false,
   } = content;
 
   const dark = isDark(background);
 
   return (
-    <Section background={background} className="py-20">
+    <Section background={background} className={compact ? 'py-10 md:py-12' : 'py-20'}>
       <div className={`max-w-3xl mx-auto px-4 ${align === 'left' ? 'text-left' : 'text-center'}`}>
         <SectionHeading dark={dark} className="mb-3">
           {heading}
@@ -518,13 +523,13 @@ function Faq({ content }) {
 }
 
 function LinkCards({ content }) {
-  const { heading, columns = 4, background = 'white', cards = [] } = content;
+  const { heading, columns = 4, background = 'white', cards = [], compact = false } = content;
   if (!cards.length) return null;
 
   return (
-    <Section background={background} className="py-16">
+    <Section background={background} className={compact ? 'py-8 md:py-10' : 'py-16'}>
       <div className="max-w-4xl mx-auto px-4">
-        <SectionHeading dark={isDark(background)} className="text-center mb-10">
+        <SectionHeading dark={isDark(background)} className={`text-center ${compact ? 'mb-6' : 'mb-10'}`}>
           {heading}
         </SectionHeading>
 
@@ -533,6 +538,7 @@ function LinkCards({ content }) {
             const external = /^https?:\/\//.test(card.href ?? '');
             const inner = (
               <>
+                <SocialIcon name={card.title} className="w-7 h-7 mx-auto mb-2 text-[#161E2A]" />
                 <p className="font-semibold text-sm text-[#161E2A] transition-colors">
                   {card.title}
                 </p>
