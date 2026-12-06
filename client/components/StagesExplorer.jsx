@@ -65,16 +65,17 @@ export default function StagesExplorer({ posters = {} }) {
             : 'A Deeper Dive Into the 42-Day Course'}
         </p>
 
-        <div className="bg-white rounded-2xl shadow-md mt-8 p-6 md:p-8">
-          <h3 className="text-2xl md:text-3xl font-extrabold text-center">
+        {/* Same look as the Kajabi store page: one cyan box, centred stage write-ups. */}
+        <div className="bg-[#b3f0f9] rounded-xl mt-8 px-4 py-6 md:px-8 md:py-8">
+          <h3 className="text-3xl md:text-4xl font-extrabold text-center leading-tight">
             Explore the Challenges of the 7 Stages of Life
           </h3>
-          <p className="text-lg font-semibold italic text-center mt-3 mb-6">
+          <p className="text-lg md:text-xl font-bold italic mt-3 mb-4">
             Many people experience multiple stages at once. Each stage is designed to help you better
             understand where you are in life &amp; how to begin moving forward.
           </p>
 
-          <ol className="space-y-3">
+          <ol>
             {STAGES.map((stage, i) => {
               const n = i + 1;
               const active = stageNumber === n;
@@ -83,20 +84,19 @@ export default function StagesExplorer({ posters = {} }) {
                   <button
                     type="button"
                     onClick={() => playStage(n)}
-                    className={`w-full text-center rounded-xl px-4 py-4 transition-colors border-2 ${
-                      active
-                        ? 'bg-[#f53100] border-[#f53100] text-white'
-                        : 'bg-gray-50 border-transparent hover:border-[#f53100]'
-                    }`}
+                    className="group w-full text-center py-5 cursor-pointer"
+                    aria-label={`Play the Stage ${n} intro video: ${stage.title}`}
                   >
-                    <span className="block text-xl font-extrabold">
+                    <span
+                      className={`block text-2xl font-extrabold group-hover:underline ${
+                        active ? 'text-[#f53100]' : ''
+                      }`}
+                    >
                       Stage {n}: {stage.title}
                     </span>
-                    <span className={`block font-semibold mt-1 ${active ? 'text-white' : 'text-gray-700'}`}>
-                      {stage.text}
-                    </span>
-                    <span className={`inline-block mt-2 text-sm font-bold ${active ? 'text-white' : 'text-[#f53100]'}`}>
-                      ▶ {active ? 'Playing' : `Watch the Stage ${n} intro`}
+                    <span className="block text-lg font-bold mt-2">{stage.text}</span>
+                    <span className="inline-block mt-2 text-sm font-bold text-[#f53100]">
+                      ▶ {active ? 'Now playing above' : 'Watch the intro video'}
                     </span>
                   </button>
                 </li>
