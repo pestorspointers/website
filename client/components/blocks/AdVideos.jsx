@@ -1,33 +1,52 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 /**
- * The three short AI ads (everyone, women, men), played straight from Google
+ * The three short AI ads (men, everyone, women), played straight from Google
  * Drive. They are phone-shaped (9:16), so they sit side by side in tall frames.
- * "For Everyone" uses a man-and-woman split of its two narrators,
- * so it doesn't look like the men's ad. Each shows its thumbnail until pressed, then loads Drive's player in its
+ * Each shows its thumbnail until pressed, then loads Drive's player in its
  * place. Each file must stay shared as "Anyone with the link" in Drive.
  */
 const ADS = [
-  { id: '12F8itNj8mM4iHkR2rgEDyvYJPp7A3ET0', title: 'For Everyone', poster: '/mirror/posters/ad-everyone-couple.jpg' },
+  { id: '1XB37YIW2o4PmAAyVFSPtOKFcWroK6dAq', title: 'For Men', poster: '/mirror/posters/ad-men-flannel.jpg' },
+  { id: '12F8itNj8mM4iHkR2rgEDyvYJPp7A3ET0', title: 'For Everyone', poster: '/mirror/posters/ad-everyone-sunset.jpg' },
   { id: '18-45VyLBzUJwLQXy7NthZiAv1odhBr_5', title: 'For Women', poster: '/mirror/posters/ad-women.jpg' },
-  { id: '1XB37YIW2o4PmAAyVFSPtOKFcWroK6dAq', title: 'For Men', poster: '/mirror/posters/ad-men.jpg' },
 ];
+
+// Drive's player lays itself out for at least 320px of width. In a narrower
+// frame it pushes the video right, leaving a black bar on the left. So the
+// player is drawn at 360×640 and scaled down to fit, which keeps it centred.
+const PLAYER_WIDTH = 360;
+const PLAYER_HEIGHT = 640;
 
 function AdPlayer({ ad }) {
   const [playing, setPlaying] = useState(false);
+  const [scale, setScale] = useState(1);
+  const boxRef = useRef(null);
+
+  useEffect(() => {
+    const box = boxRef.current;
+    if (!box) return undefined;
+    const fit = () => setScale(box.clientWidth / PLAYER_WIDTH);
+    fit();
+    const observer = new ResizeObserver(fit);
+    observer.observe(box);
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <figure>
       <div
+        ref={boxRef}
         className={`relative aspect-[9/16] rounded-lg shadow-lg overflow-hidden isolate ${playing ? 'bg-black' : ''}`}
       >
         {playing ? (
           <iframe
             src={`https://drive.google.com/file/d/${ad.id}/preview`}
             title={`Pestor's Pointers — ${ad.title}`}
-            className="absolute inset-0 w-full h-full border-0"
+            className="absolute top-0 left-0 border-0 origin-top-left"
+            style={{ width: PLAYER_WIDTH, height: PLAYER_HEIGHT, transform: `scale(${scale})` }}
             allow="autoplay; fullscreen"
             allowFullScreen
           />
@@ -39,7 +58,11 @@ function AdPlayer({ ad }) {
             aria-label={`Play the ${ad.title} video`}
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={ad.poster} alt="" className="absolute -inset-px block w-[calc(100%+2px)] h-[calc(100%+2px)] max-w-none object-cover" />
+            <img
+              src={ad.poster}
+              alt=""
+              className="absolute -inset-px block w-[calc(100%+2px)] h-[calc(100%+2px)] max-w-none object-cover"
+            />
             <span className="absolute inset-0 flex items-center justify-center">
               <span className="w-16 h-16 rounded-full bg-[#f53100] text-white text-2xl flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
                 ▶

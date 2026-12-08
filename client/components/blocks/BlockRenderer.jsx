@@ -841,7 +841,7 @@ export function Block({ block, video }) {
   return <Component content={block.content ?? {}} video={video} />;
 }
 
-export default function BlockRenderer({ blocks = [], heroVideo, afterHero }) {
+export default function BlockRenderer({ blocks = [], heroVideo, afterHero, insertAfter }) {
   // Only the first hero gets the video, however many the page has.
   const firstHero = blocks.find((block) => block.type === 'hero');
 
@@ -851,6 +851,7 @@ export default function BlockRenderer({ blocks = [], heroVideo, afterHero }) {
         <Fragment key={block.id}>
           <Block block={block} video={block === firstHero ? heroVideo : undefined} />
           {block === firstHero && afterHero}
+          {insertAfter?.(block)}
         </Fragment>
       ))}
     </>

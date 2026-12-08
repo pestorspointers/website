@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { fetchCourses } from "@/lib/publicData";
 import StagesExplorer from "@/components/StagesExplorer";
+import PhotoBanner from "@/components/blocks/PhotoBanner";
 import { PUBLIC_VIDEOS } from "@/lib/server/publicVideos";
 
 const STAGE_POSTERS = Object.fromEntries(
@@ -50,6 +51,9 @@ export default async function CoursesPage() {
       <StagesExplorer posters={STAGE_POSTERS} />
 
       {/* The other courses close out the page, just above the footer. */}
+      {featured && others.length > 0 && (
+        <PhotoBanner src="/mirror/banners/peak.jpg" alt="A snow-covered mountain peak" />
+      )}
       {featured && others.length > 0 && (
         <section className="max-w-6xl mx-auto px-4 py-10 md:py-14">
           <h2 className="text-3xl font-extrabold text-[#161E2A] text-center mb-8">

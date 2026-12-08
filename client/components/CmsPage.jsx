@@ -5,6 +5,8 @@ import BlockRenderer from '@/components/blocks/BlockRenderer';
 import VideoShowcase from '@/components/blocks/VideoShowcase';
 import AdVideos from '@/components/blocks/AdVideos';
 import PageImage from '@/components/blocks/PageImage';
+import PhotoBanner from '@/components/blocks/PhotoBanner';
+import QuizSteps from '@/components/blocks/QuizSteps';
 import SocialFeeds from '@/components/blocks/SocialFeeds';
 import { getPage } from '@/lib/pages';
 
@@ -112,6 +114,44 @@ const BLOCK_ORDER = {
 /** Sections added after a page's last block, e.g. under Stay Connected's links. */
 const PAGE_END = {
   'stay-connected': () => <SocialFeeds />,
+  // The quiz page was a lone hero; this adds what the quiz shows you.
+  quiz: (blocks) => (
+    <>
+      <PhotoBanner src="/mirror/banners/clouds.jpg" alt="A man standing before light breaking through the clouds" />
+      <QuizSteps quizUrl={blocks.find((b) => b.type === 'hero')?.content?.ctaHref} />
+    </>
+  ),
+};
+
+const headingMatches = (block, pattern) => pattern.test(block.content?.heading ?? '');
+
+/**
+ * Wide pictures placed between a page's sections, to break the page up. Each
+ * returns the picture to show after a given block, or nothing.
+ */
+const BANNERS = {
+  home: (block) => {
+    if (headingMatches(block, /something.s missing/i)) {
+      return <PhotoBanner src="/mirror/banners/hikers.jpg" alt="Two hikers walking toward the mountains" />;
+    }
+    // Between the quiz hero and "Ready to stop overthinking".
+    if (block.type === 'hero') {
+      return <PhotoBanner src="/mirror/banners/summit.jpg" alt="A hiker with arms raised at the top of a mountain pass" />;
+    }
+    return null;
+  },
+  about: (block) =>
+    block.content?.image === '/mirror/jeremy-portrait.jpg' ? (
+      <PhotoBanner src="/mirror/banners/poles.jpg" alt="A hiker raising their arms in celebration" />
+    ) : null,
+  contact: (block) =>
+    headingMatches(block, /questions/i) ? (
+      <PhotoBanner src="/mirror/banners/jeremy-dog.jpg" alt="Jeremy with his dog by the lake" />
+    ) : null,
+  'stay-connected': (block) =>
+    block.type === 'hero' ? (
+      <PhotoBanner src="/mirror/banners/bridge.jpg" alt="A bridge spanning a canyon: the connection between where you are and where you are going" />
+    ) : null,
 };
 
 /**
@@ -136,6 +176,7 @@ export default async function CmsPage({ slug }) {
                 blocks={blocks.slice(0, -1)}
                 heroVideo={HERO_VIDEOS[slug]}
                 afterHero={AFTER_HERO[slug]?.()}
+                insertAfter={BANNERS[slug]}
               />
               {BEFORE_LAST[slug]()}
               <BlockRenderer blocks={blocks.slice(-1)} />
@@ -145,12 +186,13 @@ export default async function CmsPage({ slug }) {
               blocks={blocks}
               heroVideo={HERO_VIDEOS[slug]}
               afterHero={AFTER_HERO[slug]?.()}
+              insertAfter={BANNERS[slug]}
             />
           )
         ) : (
           <EmptyState slug={slug} missing={!page} />
         )}
-        {page?.blocks?.length > 0 && PAGE_END[slug]?.()}
+        {page?.blocks?.length > 0 && PAGE_END[slug]?.(blocks)}
       </main>
 
       <PublicFooter />

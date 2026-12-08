@@ -1,5 +1,6 @@
 import PublicNav from '@/components/PublicNav';
 import PublicFooter from '@/components/PublicFooter';
+import PhotoBanner from '@/components/blocks/PhotoBanner';
 
 const KOFI_URL = 'https://ko-fi.com/pestorspointers';
 
@@ -59,6 +60,8 @@ export default function DonatePage() {
             <DonateButton />
           </div>
         </section>
+
+        <PhotoBanner src="/mirror/banners/hands.jpg" alt="Open hands held out in warm light" />
 
         {/* Where the support goes. */}
         <section className="bg-white text-[#161E2A] py-8 md:py-10">
