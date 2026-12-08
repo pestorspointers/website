@@ -34,7 +34,14 @@ const AFTER_HERO = {
       <AdVideos />
     </>
   ),
-  contact: () => <PageImage src="/mirror/contact-jeremy.jpg" alt="Jeremy Pestor" compact />,
+  contact: () => (
+    <PageImage
+      src="/mirror/contact-jeremy-husky.jpg"
+      alt="Jeremy Pestor with his husky"
+      maxWidth="max-w-xl"
+      compact
+    />
+  ),
 };
 
 /**
@@ -143,6 +150,15 @@ const BANNERS = {
   'stay-connected': (block) =>
     block.type === 'hero' ? (
       <PhotoBanner src="/mirror/banners/bridge.jpg" alt="A bridge spanning a canyon: the connection between where you are and where you are going" />
+    ) : null,
+  // The whole picture, uncropped, so it is not too close up.
+  contact: (block) =>
+    headingMatches(block, /questions/i) ? (
+      <PageImage
+        src="/mirror/banners/helping-hand.jpg"
+        alt="One hiker helping another up a hill at sunset"
+        compact
+      />
     ) : null,
 };
 
