@@ -3,6 +3,7 @@ import PublicNav from '@/components/PublicNav';
 import PublicFooter from '@/components/PublicFooter';
 import BlockRenderer from '@/components/blocks/BlockRenderer';
 import VideoShowcase from '@/components/blocks/VideoShowcase';
+import AdVideos from '@/components/blocks/AdVideos';
 import PageImage from '@/components/blocks/PageImage';
 import SocialFeeds from '@/components/blocks/SocialFeeds';
 import { getPage } from '@/lib/pages';
@@ -23,10 +24,13 @@ const HERO_VIDEOS = {
  */
 const AFTER_HERO = {
   'discover-more': () => (
-    <VideoShowcase
-      heading="Watch & Discover More"
-      videos={['my-story', 'my-method', 'common-objections', 'testimonials']}
-    />
+    <>
+      <VideoShowcase
+        heading="Watch & Discover More"
+        videos={['my-story', 'my-method', 'common-objections', 'testimonials']}
+      />
+      <AdVideos />
+    </>
   ),
   contact: () => <PageImage src="/mirror/contact-jeremy.jpg" alt="Jeremy Pestor" compact />,
 };
