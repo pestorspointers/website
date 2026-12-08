@@ -68,9 +68,12 @@ export default async function CoursesPage() {
 
 function CourseGrid({ courses }) {
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 justify-center">
+    // Flex rather than grid, so a short row (two courses) sits in the middle.
+    <div className="flex flex-wrap justify-center gap-6">
       {courses.map((course) => (
-        <CourseCard key={course.id} course={course} />
+        <div key={course.id} className="w-full sm:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)] max-w-sm">
+          <CourseCard course={course} />
+        </div>
       ))}
     </div>
   );
