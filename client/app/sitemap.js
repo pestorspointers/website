@@ -8,7 +8,7 @@ export default async function sitemap() {
     fetchPosts({ limit: 50 }),
   ]);
 
-  const staticPages = ['', '/about', '/contact', '/courses', '/blog'].map((path) => ({
+  const staticPages = ['', '/about', '/contact', '/courses', '/blog', '/donate'].map((path) => ({
     url: `${SITE_URL}${path}`,
     lastModified: new Date(),
     changeFrequency: 'weekly',

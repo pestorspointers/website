@@ -5,6 +5,8 @@ import { fetchSettings } from './publicData';
  * the site rendering correctly on a brand-new database, or if the API is down.
  */
 
+const DONATE_LINK = { label: 'Donate', href: '/donate' };
+
 const DEFAULTS = {
   brand: {
     siteName: "Pestor's Pointers",
@@ -37,9 +39,15 @@ const DEFAULTS = {
 export async function getSettings() {
   const settings = await fetchSettings();
 
+  const nav = { ...DEFAULTS.nav, ...(settings.nav ?? {}) };
+  // The Donate tab always closes the menu, even though the saved menu predates it.
+  if (!nav.links?.some((link) => link.href === DONATE_LINK.href)) {
+    nav.links = [...(nav.links ?? []), DONATE_LINK];
+  }
+
   return {
     brand: { ...DEFAULTS.brand, ...(settings.brand ?? {}) },
-    nav: { ...DEFAULTS.nav, ...(settings.nav ?? {}) },
+    nav,
     footer: { ...DEFAULTS.footer, ...(settings.footer ?? {}) },
   };
 }
