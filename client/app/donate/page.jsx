@@ -2,8 +2,6 @@ import PublicNav from '@/components/PublicNav';
 import PublicFooter from '@/components/PublicFooter';
 
 const KOFI_URL = 'https://ko-fi.com/pestorspointers';
-// Ko-fi's own donation panel, without the supporter feed.
-const KOFI_EMBED = `${KOFI_URL}/?hidefeed=true&widget=true&embed=true&preview=true`;
 
 export const metadata = {
   title: 'Donate',
@@ -79,32 +77,26 @@ export default function DonatePage() {
           </div>
         </section>
 
-        {/* Ko-fi's donation panel, right on the page. */}
+        {/* How to give: Ko-fi handles the payment on its own secure page. */}
         <section className="bg-[#a9d3ff] text-[#161E2A] py-8 md:py-10">
-          <div className="max-w-xl mx-auto px-4 text-center">
-            <h2 className="text-3xl md:text-4xl font-bold mb-3">Give securely through Ko-fi</h2>
-            <p className="text-lg text-[#161E2A]/85 mb-6">
-              Give once or monthly, in any amount. No account needed.
-            </p>
-            <div className="bg-white rounded-2xl shadow-md p-2">
-              <iframe
-                src={KOFI_EMBED}
-                title="Donate to Pestor's Pointers on Ko-fi"
-                className="w-full h-[712px] border-0 rounded-xl"
-                loading="lazy"
-              />
+          <div className="max-w-xl mx-auto px-4">
+            <div className="bg-white rounded-2xl shadow-md p-6 md:p-8 text-center">
+              <div className="text-5xl mb-3" aria-hidden="true">☕</div>
+              <h2 className="text-3xl md:text-4xl font-bold mb-3">Give securely through Ko-fi</h2>
+              <p className="text-lg text-gray-700 mb-6">
+                Give once or monthly, in any amount. Pay with a card or PayPal, and no account is
+                needed.
+              </p>
+              <ul className="text-left inline-block space-y-2 mb-8 text-gray-700">
+                <li>✔ Pick any amount you like</li>
+                <li>✔ One-time or monthly support</li>
+                <li>✔ Secure checkout on Ko-fi</li>
+              </ul>
+              <div>
+                <DonateButton />
+              </div>
+              <p className="mt-4 text-sm text-gray-500">Opens ko-fi.com/pestorspointers in a new tab.</p>
             </div>
-            <p className="mt-4 text-sm">
-              Don’t see the form?{' '}
-              <a
-                href={KOFI_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-bold text-[#f53100] underline"
-              >
-                Open Ko-fi in a new tab
-              </a>
-            </p>
           </div>
         </section>
 
