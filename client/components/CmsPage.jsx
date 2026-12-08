@@ -152,14 +152,29 @@ const BANNERS = {
       <PhotoBanner src="/mirror/banners/bridge.jpg" alt="A bridge spanning a canyon: the connection between where you are and where you are going" />
     ) : null,
   // The whole picture, uncropped, so it is not too close up.
-  contact: (block) =>
-    headingMatches(block, /questions/i) ? (
-      <PageImage
-        src="/mirror/banners/helping-hand.jpg"
-        alt="One hiker helping another up a hill at sunset"
-        compact
-      />
-    ) : null,
+  contact: (block) => {
+    if (headingMatches(block, /questions/i)) {
+      return (
+        <PageImage
+          src="/mirror/banners/helping-hand.jpg"
+          alt="One hiker helping another up a hill at sunset"
+          compact
+        />
+      );
+    }
+    // Under "Looking for a side gig?", on the same light grey as that section.
+    if (headingMatches(block, /side gig/i)) {
+      return (
+        <PageImage
+          src="/mirror/banners/hammock.jpg"
+          alt="Relaxing in a hammock by the sea"
+          background="bg-gray-50"
+          compact
+        />
+      );
+    }
+    return null;
+  },
 };
 
 /**
