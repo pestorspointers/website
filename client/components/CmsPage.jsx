@@ -120,7 +120,6 @@ const BLOCK_ORDER = {
 
 /** Sections added after a page's last block, e.g. under Stay Connected's links. */
 const PAGE_END = {
-  'stay-connected': () => <SocialFeeds />,
   // The quiz page was a lone hero; this adds what the quiz shows you.
   quiz: (blocks) => (
     <>
@@ -147,27 +146,26 @@ const BANNERS = {
     }
     return null;
   },
+  // The bridge, then the latest YouTube video, right under the hero.
   'stay-connected': (block) =>
     block.type === 'hero' ? (
-      <PhotoBanner src="/mirror/banners/bridge.jpg" alt="A bridge spanning a canyon: the connection between where you are and where you are going" />
+      <>
+        <PhotoBanner src="/mirror/banners/bridge.jpg" alt="A bridge spanning a canyon: the connection between where you are and where you are going" />
+        <SocialFeeds showLinks={false} />
+      </>
     ) : null,
   // The whole picture, uncropped, so it is not too close up.
   contact: (block) => {
+    // Between "You've got questions" and "Looking for a side gig?".
     if (headingMatches(block, /questions/i)) {
+      return <PageImage src="/mirror/banners/hammock.jpg" alt="Relaxing in a hammock by the sea" compact />;
+    }
+    // Under "Become an Affiliate", on the same light grey as that section.
+    if (headingMatches(block, /side gig/i)) {
       return (
         <PageImage
           src="/mirror/banners/helping-hand.jpg"
           alt="One hiker helping another up a hill at sunset"
-          compact
-        />
-      );
-    }
-    // Under "Looking for a side gig?", on the same light grey as that section.
-    if (headingMatches(block, /side gig/i)) {
-      return (
-        <PageImage
-          src="/mirror/banners/hammock.jpg"
-          alt="Relaxing in a hammock by the sea"
           background="bg-gray-50"
           compact
         />

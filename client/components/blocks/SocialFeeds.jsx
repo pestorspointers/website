@@ -1,15 +1,20 @@
 import { SOCIAL, latestYouTubeVideo } from '@/lib/server/socialFeeds';
 import { SocialIcon } from './socialIcons';
 
-/** The newest YouTube video, with links to every social account below it. */
-export default async function SocialFeeds() {
+/**
+ * The newest YouTube video, with links to every social account below it.
+ * showLinks={false} leaves the links out where the page lists them already.
+ */
+export default async function SocialFeeds({ showLinks = true }) {
   const youtube = await latestYouTubeVideo();
 
   return (
     <section className="bg-white text-[#161E2A] py-8 md:py-10">
       <div className="max-w-3xl mx-auto px-4">
         <h2 className="text-3xl md:text-4xl font-bold text-center mb-2">Watch the latest</h2>
-        <p className="text-center text-gray-600 mb-6">Watch my latest YouTube video series “From Second Place to Significance.”</p>
+        <p className="text-center text-gray-600 mb-6">
+          The newest video from my YouTube series “From Second Place to Significance.”
+        </p>
 
         {youtube ? (
           <>
@@ -34,22 +39,26 @@ export default async function SocialFeeds() {
           </a>
         )}
 
-        <p className="text-center font-semibold mt-8 mb-4">Watch more and follow along</p>
-        <div className="flex justify-center gap-5">
-          {SOCIAL_LINKS.map(({ label, href }) => (
-            <a
-              key={label}
-              href={href}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`Pestor's Pointers on ${label}`}
-              title={label}
-              className="w-14 h-14 rounded-full bg-[#161E2A] text-white flex items-center justify-center hover:bg-[#f53100] transition-colors"
-            >
-              <SocialIcon name={label} />
-            </a>
-          ))}
-        </div>
+        {showLinks && (
+          <>
+            <p className="text-center font-semibold mt-8 mb-4">Watch more and follow along</p>
+            <div className="flex justify-center gap-5">
+              {SOCIAL_LINKS.map(({ label, href }) => (
+                <a
+                  key={label}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Pestor's Pointers on ${label}`}
+                  title={label}
+                  className="w-14 h-14 rounded-full bg-[#161E2A] text-white flex items-center justify-center hover:bg-[#f53100] transition-colors"
+                >
+                  <SocialIcon name={label} />
+                </a>
+              ))}
+            </div>
+          </>
+        )}
       </div>
     </section>
   );
