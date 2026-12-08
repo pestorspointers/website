@@ -140,14 +140,6 @@ const BANNERS = {
     }
     return null;
   },
-  about: (block) =>
-    block.content?.image === '/mirror/jeremy-portrait.jpg' ? (
-      <PhotoBanner src="/mirror/banners/poles.jpg" alt="A hiker raising their arms in celebration" />
-    ) : null,
-  contact: (block) =>
-    headingMatches(block, /questions/i) ? (
-      <PhotoBanner src="/mirror/banners/jeremy-dog.jpg" alt="Jeremy with his dog by the lake" />
-    ) : null,
   'stay-connected': (block) =>
     block.type === 'hero' ? (
       <PhotoBanner src="/mirror/banners/bridge.jpg" alt="A bridge spanning a canyon: the connection between where you are and where you are going" />
